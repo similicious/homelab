@@ -23,14 +23,16 @@
       - "{{ storage_data_dir }}:/w/data"
       - "{{ copyparty_config_dir }}:/cfg"
     restart_policy: unless-stopped
-    labels:
-      traefik.enable: "true"
-      traefik.http.routers.copyparty.rule: "Host(`{{ service_name }}.{{ public_domain }}`)"
-      traefik.http.services.copyparty.loadbalancer.server.port: "3923"
-      traefik.http.routers.copyparty.middlewares: "authelia@docker"
-      traefik.docker.network: "{{ traefik_network_name }}"
+    labels: "{{ copyparty_labels | combine(copyparty_idpkey_label) }}"
     user: "{{ docker_container_puid | string }}:{{ docker_container_pgid | string }}"
     networks:
       - name: "{{ traefik_network_name }}"
   vars:
     ansible_python_interpreter: "{{ ansible_docker_venv_bin }}"
+    copyparty_labels:
+      traefik.enable: "true"
+      traefik.http.routers.copyparty.rule: "Host(`{{ service_name }}.{{ public_domain }}`)"
+      traefik.http.services.copyparty.loadbalancer.server.port: "3923"
+      traefik.http.routers.copyparty.middlewares: "authelia@docker,copyparty-idpkey"
+      traefik.docker.network: "{{ traefik_network_name }}"
+    copyparty_idpkey_label: "{{ {'traefik.http.middlewares.copyparty-idpkey.headers.customrequestheaders.' ~ (vault_copyparty_idp_key_header | lower): '1'} }}"
