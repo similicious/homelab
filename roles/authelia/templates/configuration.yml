@@ -46,7 +46,8 @@ access_control:
     - domain: "copyparty.{{ public_domain }}"
       policy: bypass
       resources:
-        - '^\/shares\/.+'
+        - '^/shares/.+'
+        - '^/\.cpr/'
     - domain: "*.{{ public_domain }}"
       subject: "group:admin"
       policy: two_factor
