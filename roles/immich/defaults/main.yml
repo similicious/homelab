@@ -8,6 +8,7 @@ immich_dir: "{{ docker_container_data_root }}/immich"
 
 immich_app_dir: "{{ immich_dir }}/app"
 immich_app_upload_dir: "{{ immich_app_dir }}/upload"
+immich_app_cache_dir: "{{ immich_app_dir }}/cache"
 immich_app_model_cache_dir: "{{ immich_app_dir }}/model-cache"
 
 immich_drop_dir: "{{ immich_dir }}/drop"
